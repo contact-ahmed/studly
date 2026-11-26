@@ -1,4 +1,7 @@
-
+/* =====================================
+   STUDLY — SHARED WEBSITE STYLES
+   Warm, calm colours with a simple layout
+===================================== */
 
 * {
     margin: 0;
@@ -6,16 +9,34 @@
     box-sizing: border-box;
 }
 
+:root {
+    --page-bg: #f6f4ee;
+    --surface: #fffefa;
+    --surface-soft: #eeeee6;
+    --ink: #26352f;
+    --muted: #707b73;
+    --green: #315c4b;
+    --green-dark: #254638;
+    --green-light: #e3ece5;
+    --terracotta: #bd7655;
+    --border: #e5e3d9;
+    --shadow: 0 8px 24px rgba(38, 53, 47, 0.06);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f8f8fc;
-    color: #25243a;
-    line-height: 1.6;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    line-height: 1.65;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
 button,
@@ -33,320 +54,374 @@ ul {
     list-style: none;
 }
 
-
-
-
-/* =====================================
-   2. NAVIGATION BAR
-===================================== */
+/* Navigation */
 
 .header {
-    background-color: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
 .navbar {
-    max-width: 1200px;
-    margin: auto;
-    padding: 18px 30px;
-
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 17px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 24px;
 }
 
 .logo a {
-    font-size: 28px;
-    font-weight: bold;
-    color: #7047eb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--green);
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 28px;
 }
 
 .nav-links a {
+    color: #56645b;
     font-size: 15px;
     font-weight: 600;
-    color: #55546a;
-    transition: 0.3s;
+    transition: color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #7047eb;
+    color: var(--terracotta);
 }
 
-
-
-/* =====================================
-   3. BUTTONS
-===================================== */
+/* Buttons */
 
 .btn {
     display: inline-block;
-    background-color: #7047eb;
-    color: #ffffff;
-
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
-
+    background: var(--green);
+    color: #fffefa;
+    padding: 11px 22px;
+    border: 1px solid var(--green);
+    border-radius: 7px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover {
-    background-color: #5932cf;
-    transform: translateY(-2px);
+    background: var(--green-dark);
+    transform: translateY(-1px);
 }
 
 .cancel-btn {
     display: inline-block;
-    padding: 12px 25px;
-    border-radius: 8px;
-
-    background-color: #eeeeF5;
-    color: #444;
+    padding: 11px 22px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-soft);
+    color: var(--ink);
     font-weight: 600;
-
-    transition: 0.3s;
+    transition: background 0.2s ease;
 }
 
 .cancel-btn:hover {
-    background-color: #ddddE8;
+    background: #e4e4da;
 }
 
-
-
-/* =====================================
-   4. HOME PAGE
-===================================== */
+/* Home page */
 
 .hero {
-    min-height: 500px;
-    padding: 100px 30px;
-
+    min-height: 440px;
+    padding: 90px 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
-
-    background: linear-gradient(
-        135deg,
-        #f0ebff,
-        #ffffff
-    );
+    background: #e9eee7;
 }
 
 .hero-content {
-    max-width: 750px;
+    max-width: 760px;
 }
 
 .hero h1 {
-    font-size: 52px;
-    line-height: 1.2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.15;
     margin-bottom: 20px;
+    letter-spacing: -1.2px;
 }
 
 .hero h1 span {
-    color: #7047eb;
+    color: var(--terracotta);
 }
 
 .hero p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #5f6c63;
     font-size: 18px;
-    color: #666579;
-    margin-bottom: 30px;
 }
 
 .features {
-    padding: 80px 30px;
-    max-width: 1200px;
-    margin: auto;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 72px 30px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 34px;
 }
 
-.section-heading h2 {
-    font-size: 32px;
-    margin-bottom: 10px;
+.section-heading h2,
+.cta h2,
+.about-cta h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-heading p,
+.cta p,
+.about-cta p {
+    color: var(--muted);
 }
 
 .feature-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .feature-card {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 12px;
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-
-    transition: 0.3s;
+    background: var(--surface);
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .feature-card h3 {
-    color: #7047eb;
-    margin-bottom: 12px;
+    color: var(--green);
+    margin-bottom: 9px;
 }
 
 .feature-card p {
-    color: #666579;
+    color: var(--muted);
 }
 
 .cta {
     text-align: center;
-    padding: 70px 30px;
-    background-color: #f0ebff;
-}
-
-.cta h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
+    padding: 58px 24px;
+    background: #e9eee7;
 }
 
 .cta p {
-    margin-bottom: 25px;
-    color: #666579;
+    margin-bottom: 22px;
 }
 
-
-
-/* =====================================
-   5. PAGE HEADINGS
-===================================== */
+/* Shared page headings */
 
 .page-heading {
-    text-align: center;
-    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
 }
 
-.page-heading h1 {
+.page-heading h1,
+.dashboard-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 36px;
-    margin-bottom: 10px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
 }
 
-.page-heading p {
-    color: #777589;
+.page-heading p,
+.dashboard-heading p {
+    color: var(--muted);
 }
 
+.page-heading:not(:has(.btn)) {
+    text-align: center;
+    display: block;
+}
 
-/* =====================================
-   6. DASHBOARD
-===================================== */
+/* Dashboard */
 
+.dashboard,
 .dashboard-page {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 30px;
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 42px 32px 60px;
 }
 
-.dashboard-page h1 {
-    margin-bottom: 10px;
+.dashboard-heading {
+    margin-bottom: 28px;
 }
 
 .stats-container {
+    width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin: 35px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 28px 0 42px;
+    align-items: stretch;
 }
 
 .stat-card {
-    background-color: #ffffff;
-    padding: 25px;
-    border-radius: 12px;
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+    min-height: 190px;
+    background: var(--surface);
+    padding: 25px 27px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .stat-card h3 {
+    color: var(--muted);
     font-size: 15px;
-    color: #777589;
+    font-weight: 600;
     margin-bottom: 12px;
 }
 
-.stat-card p,
-.stat-card h2 {
-    font-size: 30px;
-    color: #7047eb;
-    font-weight: bold;
+.stat-card .stat-number {
+    color: var(--green);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 7px;
 }
 
+.stat-card p:last-child {
+    color: var(--terracotta);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dashboard-content {
+    margin-top: 8px;
+}
+
+.dashboard-card,
 .progress-card,
 .upcoming-deadlines {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    background: var(--surface);
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
 }
 
-.progress-bar {
-    width: 100%;
-    height: 12px;
-    background-color: #eeeeF5;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0;
-}
-
-.progress-fill {
-    height: 100%;
-    background-color: #7047eb;
-    border-radius: 20px;
+.dashboard-card h2,
+.dashboard-content h2,
+.quick-action h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    margin-bottom: 16px;
 }
 
 .deadline-item {
-    padding: 15px 0;
-    border-bottom: 1px solid #eeeeF5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .deadline-item:last-child {
     border-bottom: none;
 }
 
+.deadline-item h4 {
+    margin-bottom: 4px;
+}
 
+.deadline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
 
-/* =====================================
-   7. MY TASKS PAGE
-===================================== */
+.priority {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.priority.high {
+    background: #f5e6df;
+    color: #9b5034;
+}
+
+.priority.medium {
+    background: #f3eddc;
+    color: #80652c;
+}
+
+.priority.low {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.quick-action {
+    margin-top: 28px;
+    padding: 28px;
+    background: #e9eee7;
+    border-radius: 10px;
+}
+
+.quick-action p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* My Tasks page */
 
 .tasks-page {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 30px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 48px 30px 60px;
 }
 
 .task-controls {
     display: flex;
     gap: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .task-controls input,
 .task-controls select {
-    padding: 12px 15px;
-    border: 1px solid #ddddE8;
-    border-radius: 8px;
-    background-color: #ffffff;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
     outline: none;
 }
 
@@ -355,113 +430,112 @@ ul {
 }
 
 .task-controls input:focus,
-.task-controls select:focus {
-    border-color: #7047eb;
+.task-controls select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(49, 92, 75, 0.10);
 }
 
 .task-list {
     display: grid;
-    gap: 20px;
+    gap: 18px;
 }
 
 .task-card {
-    background-color: #ffffff;
-    padding: 25px;
-    border-radius: 12px;
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    background: var(--surface);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
 }
 
 .task-card h3 {
-    margin-bottom: 8px;
+    color: var(--green);
+    margin-bottom: 9px;
 }
 
 .task-card p {
-    color: #777589;
-    margin-bottom: 8px;
+    color: var(--muted);
+    margin-bottom: 7px;
 }
 
 .complete-btn,
 .delete-btn {
-    padding: 9px 15px;
-    border: none;
+    padding: 8px 14px;
+    border: 1px solid transparent;
     border-radius: 6px;
     margin: 10px 8px 0 0;
     font-weight: 600;
 }
 
 .complete-btn {
-    background-color: #e5f8ec;
-    color: #21834a;
-}
-
-.delete-btn {
-    background-color: #ffe9e9;
-    color: #d93636;
+    background: var(--green-light);
+    color: var(--green);
 }
 
 .complete-btn:hover {
-    background-color: #c9f0d6;
+    background: #d4e4d8;
+}
+
+.complete-btn:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.delete-btn {
+    background: #f6e8e2;
+    color: #9b5034;
 }
 
 .delete-btn:hover {
-    background-color: #ffd1d1;
+    background: #efd7cc;
 }
 
 #empty-message {
     text-align: center;
-    color: #777589;
-    margin-top: 30px;
+    color: var(--muted);
+    margin-top: 28px;
 }
 
-
-
-/* =====================================
-   8. ADD TASK PAGE
-===================================== */
+/* Add Task page */
 
 .add-task-page {
-    max-width: 850px;
-    margin: auto;
-    padding: 60px 30px;
+    width: min(850px, 100%);
+    margin: 0 auto;
+    padding: 48px 30px 60px;
 }
 
 .task-form-container {
-    background-color: #ffffff;
-    padding: 35px;
-    border-radius: 12px;
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    background: var(--surface);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .form-group label {
+    color: var(--ink);
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 13px 15px;
-
-    border: 1px solid #ddddE8;
-    border-radius: 8px;
-
-    background-color: #ffffff;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
     outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #7047eb;
 }
 
 .form-group textarea {
@@ -471,176 +545,194 @@ ul {
 .form-buttons {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
-
-
-/* =====================================
-   9. ABOUT PAGE
-===================================== */
+/* About page */
 
 .about-page {
-    max-width: 1200px;
-    margin: auto;
-    padding: 50px 30px;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 48px 30px 60px;
 }
 
 .about-hero {
     text-align: center;
-    padding: 70px 20px;
-
-    background: linear-gradient(
-        135deg,
-        #f0ebff,
-        #ffffff
-    );
-
-    border-radius: 15px;
+    padding: 65px 24px;
+    background: #e9eee7;
+    border-radius: 12px;
 }
 
 .about-hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 42px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .about-hero h1 span {
-    color: #7047eb;
+    color: var(--terracotta);
 }
 
 .about-hero p {
-    color: #666579;
-    font-size: 18px;
+    color: var(--muted);
+    font-size: 17px;
 }
 
 .about-section {
-    padding: 45px 10px;
+    padding: 40px 8px;
 }
 
 .about-section h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    margin-bottom: 13px;
 }
 
 .about-section p {
-    color: #666579;
-    line-height: 1.9;
+    color: var(--muted);
+    line-height: 1.85;
 }
 
 .about-cta {
     text-align: center;
-    padding: 60px 20px;
-
-    background-color: #f0ebff;
-    border-radius: 15px;
+    padding: 52px 22px;
+    background: #e9eee7;
+    border-radius: 12px;
 }
 
-.about-cta h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.about-cta p {
-    margin-bottom: 25px;
-    color: #666579;
-}
-
-
-
-/* =====================================
-   10. FOOTER
-===================================== */
+/* Footer */
 
 .footer {
-    background-color: #25243a;
-    color: #ffffff;
-
+    background: #263b32;
+    color: #fffefa;
     text-align: center;
-    padding: 25px 15px;
-    margin-top: 50px;
+    padding: 26px 16px;
+    margin-top: 42px;
 }
 
 .footer p {
     margin: 5px 0;
     font-size: 14px;
-    color: #ddddE8;
+    color: #e2e8e1;
 }
 
+.linkedin-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    color: #fffefa;
+    font-weight: 600;
+}
 
+.linkedin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    background: #fffefa;
+    color: #263b32;
+    font-size: 12px;
+    font-weight: 700;
+}
 
-/* =====================================
-   11. RESPONSIVE DESIGN
-===================================== */
+/* Responsive layout */
 
-@media (max-width: 768px) {
-
+@media (max-width: 800px) {
     .navbar {
         flex-direction: column;
-        gap: 18px;
+        gap: 12px;
     }
 
     .nav-links {
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 15px;
+        gap: 16px 22px;
     }
 
-    .hero {
-        padding: 70px 20px;
+    .stats-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
     }
 
-    .hero h1 {
-        font-size: 36px;
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-card .stat-number {
+        font-size: 34px;
     }
 
     .feature-container {
         grid-template-columns: 1fr;
     }
 
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .task-controls {
+    .page-heading {
+        align-items: flex-start;
         flex-direction: column;
     }
-
-    .about-hero h1 {
-        font-size: 34px;
-    }
-
-    .task-form-container {
-        padding: 22px;
-    }
-
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 18px;
+    }
 
     .nav-links {
-        gap: 12px;
+        gap: 10px 15px;
     }
 
     .nav-links a {
         font-size: 13px;
     }
 
-    .hero h1 {
-        font-size: 30px;
+    .dashboard,
+    .dashboard-page,
+    .tasks-page,
+    .about-page,
+    .add-task-page {
+        padding: 32px 18px 44px;
     }
 
     .stats-container {
         grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 22px 0 32px;
     }
 
+    .stat-card {
+        min-height: 145px;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 65px 20px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .features {
+        padding: 52px 18px;
+    }
+
+    .task-controls,
     .form-buttons {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .form-buttons .btn,
-    .form-buttons .cancel-btn {
-        text-align: center;
+    .task-form-container {
+        padding: 22px;
     }
 
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .deadline-item {
+        align-items: flex-start;
+    }
 }
