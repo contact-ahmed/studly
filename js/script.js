@@ -392,34 +392,14 @@ function updateDashboard() {
 
     }).length;
 
-
-    // Get today's date
-    const today = new Date();
-
-    const todayDate = today.getFullYear() + "-" +
-        String(today.getMonth() + 1).padStart(2, "0") + "-" +
-        String(today.getDate()).padStart(2, "0");
-
-
-    // Count pending tasks due today or earlier
-    const dueTasks = tasks.filter(function(task) {
-
-        return !task.completed && task.dueDate <= todayDate;
-
-    }).length;
-
-
-    // Get dashboard elements
+// Get dashboard elements
     const totalElement = document.getElementById("total-tasks");
 
     const completedElement = document.getElementById("completed-tasks");
 
     const pendingElement = document.getElementById("pending-tasks");
 
-    const dueElement = document.getElementById("due-tasks");
-
-
-    // Display statistics
+// Display statistics
     if (totalElement) {
         totalElement.textContent = totalTasks;
     }
@@ -430,10 +410,6 @@ function updateDashboard() {
 
     if (pendingElement) {
         pendingElement.textContent = pendingTasks;
-    }
-
-    if (dueElement) {
-        dueElement.textContent = dueTasks;
     }
 
 }
